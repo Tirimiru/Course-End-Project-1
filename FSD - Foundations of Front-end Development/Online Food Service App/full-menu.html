@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Featured</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="js/config.js"></script>
+        <script>
+    function setActive(clickedElement) {
+        document.querySelectorAll('.category-link').forEach(link => {
+        link.classList.remove('active');
+        link.parentElement.classList.remove('active-menu');
+    });
+
+        clickedElement.classList.add('active');
+        clickedElement.parentElement.classList.add('active-menu');
+
+    }
+
+    </script>
+    
+</head>
+
+<body>
+
+
+<div class ="global-header">
+    <div class="global-header-container">
+        <div class="header-logo">
+        <a href="index.html"><img class="logo" src="/images/logo.png" alt="logo"></a>
+        </div>
+      <div class="nav-container">
+        <header>
+            <nav class ="navbar">
+            <ul>
+            <div class="nav-topright-container">
+		    <li><a href="myorders.html">My Orders</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+            <li class="cart-icon-container"><a href="cart.html" class="cart-icon">
+                    🛒
+                    <span class="cart-count" id="cart-count">0</span>
+                </a></li>
+            </div>
+            <li class="nav-active"><a href="full-menu.html" onclick="productManager.setCategory('all'); return false;">Menu</a></li>
+            </ul>
+            </nav>
+        </header>
+        </div>
+    </div>
+</div> 
+    <div class="main-container">
+    <aside class="menu-container">
+            <ul>
+            <li><a href="breakfast.html"  onclick="productManager.setCategory('breakfast'); setActive(this); return false;" class="category-link">Breakfast</a></li>
+            <li><a href="lunch.html"  onclick="productManager.setCategory('lunch'); setActive(this); return false;" class="category-link">Lunch</a></li>
+            <li><a href="dinner.html" onclick="productManager.setCategory('dinner');  setActive(this); return false;" class="category-link">Dinner</a></li>
+            </ul>
+    </aside>
+
+    
+    <div class="big-container">
+        <div class="divider"><h1>Featured</h1></div>
+        <div class="container">
+
+                <div class="products-grid" id="products-container">
+
+            </div>
+
+        </div>
+    </div>
+
+    
+
+    <div id="notification-container"></div>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+
+
+
+</body>
+
+</html>
