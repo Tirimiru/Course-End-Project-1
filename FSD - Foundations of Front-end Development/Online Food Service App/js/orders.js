@@ -175,28 +175,13 @@
                             <span class="detail-label">Subtotal:</span>
                             <span class="detail-value">$${(order.subtotal || 0).toFixed(2)}</span>
                         </div>
-                        <div class="detail-row">
-                            <span class="detail-label">Shipping:</span>
-                            <span class="detail-value">$${(order.shippingCost || 5.99).toFixed(2)}</span>
-                        </div>
                         <div class="detail-row" style="font-weight: bold;>
                             <span class="detail-label">Total:</span>
                             <span class="detail-value">$${(order.total || 0).toFixed(2)}</span>
                         </div>
                     </div>
 
-                    ${order.shipping ? `
-                    <div class="detail-section">
-                        <h3>Shipping Address</h3>
-                        <div class="detail-row">
-                            <span class="detail-value">
-                                ${order.shipping.fullName || 'N/A'}<br>
-                                ${order.shipping.address || 'N/A'}<br>
-                                ${order.shipping.city || 'N/A'}, ${order.shipping.state || 'N/A'} ${order.shipping.postcode || 'N/A'}
-                            </span>
-                        </div>
-                    </div>
-                    ` : ''}
+
                 `;
 
                 modal.style.display = 'block';

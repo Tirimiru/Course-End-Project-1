@@ -9,7 +9,6 @@
         STORAGE_KEYS: {
             CART: 'shopping_cart',
         },
-        SHIPPING_COST: 12.50,
     };
     
     console.log('✅ config.js loaded');

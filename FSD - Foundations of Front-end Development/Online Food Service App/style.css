@@ -6,7 +6,7 @@
         
         html, body {
             font-family: Arial, sans-serif;
-            background-color: #f5f5f5;
+            background-color: white;
             height: 100%;
             margin: 0;
         }
@@ -295,7 +295,7 @@
         }
 
         .active-menu {
-        border-left: .3125rem solid #d90007;
+        border-left: .3125rem solid #d90065;
         }
 
         .product-category {

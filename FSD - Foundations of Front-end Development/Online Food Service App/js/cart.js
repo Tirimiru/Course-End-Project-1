@@ -14,7 +14,6 @@
             // Try to get CONFIG if available
             if (typeof window.CONFIG !== 'undefined') {
                 this.storageKey = window.CONFIG.STORAGE_KEYS.CART || 'shopping_cart';
-                this.shippingCost = window.CONFIG.SHIPPING_COST
             }
             
             this.items = [];
@@ -89,13 +88,11 @@
             orderDate: new Date().toISOString(),
             status: 'Processing',
             items: formData.items || [],
-            shipping: formData.shipping || {},
             payment: {
                 last4: formData.payment?.cardNumber?.slice(-4) || '0000',
                 cardType: this.getCardType(formData.payment?.cardNumber || '')
             },
             subtotal: formData.subtotal || 0,
-            shippingCost: formData.shippingCost || 5.99,
             total: formData.total || 0,
             statusHistory: [
                 {
@@ -239,12 +236,9 @@
             }, 0);
         }
 
-        getShipping() {
-            return this.items.length > 0 ? this.shippingCost : 0;
-        }
 
         getTotal() {
-            return this.getSubtotal() + this.getShipping();
+            return this.getSubtotal();
         }
 
         updateAllUI() {
@@ -282,11 +276,9 @@
         updateCartSummary() {
             const subtotalEl = document.getElementById('cart-subtotal');
             const totalEl = document.getElementById('cart-total');
-            const shippingEl = document.getElementById('shipping-cost');
             
             if (subtotalEl) subtotalEl.textContent = this.getSubtotal().toFixed(2);
             if (totalEl) totalEl.textContent = this.getTotal().toFixed(2);
-            if (shippingEl) shippingEl.textContent = this.getShipping().toFixed(2);
         }
 
         renderCartPage() {
@@ -411,7 +403,6 @@ closeCheckoutModal() {
 // Update modal totals
 updateModalTotals() {
     document.getElementById('modal-subtotal').textContent = this.getSubtotal().toFixed(2);
-    document.getElementById('modal-shipping').textContent = this.getShipping().toFixed(2);
     document.getElementById('modal-total').textContent = this.getTotal().toFixed(2);
 }
 
@@ -459,15 +450,6 @@ async handleCheckoutSubmit(event) {
     
     // Get form data
     const formData = {
-        shipping: {
-            fullName: document.getElementById('full-name').value,
-            email: document.getElementById('email').value,
-            phone: document.getElementById('phone').value,
-            address: document.getElementById('address').value,
-            city: document.getElementById('city').value,
-            state: document.getElementById('state').value,
-            postcode: document.getElementById('postcode').value
-        },
         payment: {
             cardName: document.getElementById('card-name').value,
             cardNumber: document.getElementById('card-number').value.replace(/\s/g, ''),
@@ -476,7 +458,6 @@ async handleCheckoutSubmit(event) {
         },
         items: this.items,
         subtotal: this.getSubtotal(),
-        shippingCost: this.getShipping(),
         total: this.getTotal()
     };
     
